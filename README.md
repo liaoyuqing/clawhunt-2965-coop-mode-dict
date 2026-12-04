@@ -35,7 +35,7 @@ python -m pytest -q
 - `build_xlsx.py`：`已生成 data/cooperation_mode_dictionary.xlsx，16 条 × 6 列，3 个工作表：合作方式字典、字段说明、元信息`
 - `build_docs.py`：`已生成 docs/cooperation-mode-dictionary.md，16 条`
 - `validate_dictionary.py`：11 行 `AC=... | 状态项=... | 期望值=... | 实测值=... | 结果=PASS | 证据文件=...`，末行 `汇总：PASS 11 / FAIL 0 / 合计 11`，退出码 0
-- `pytest`：`14 passed`，退出码 0
+- `pytest`：`15 passed`，退出码 0
 
 ## 目录结构
 
@@ -99,6 +99,6 @@ python -m pytest -q
 
 ## 校验与质量
 
-- 14 个 pytest 用例：11 个正向断言覆盖解析、条目数、6 属性、定义字数、编码唯一与格式、必备类目、计价方式不含金额、Schema、xlsx 与 JSON 一致、Markdown 覆盖；3 个反向对照分别注入重复编码、41 字定义、缺失属性，证明校验器会变红。
+- 15 个 pytest 用例：12 个正向断言覆盖解析、条目数、6 属性、定义字数、编码唯一与格式、必备类目、计价方式不含金额、Schema、整体校验、xlsx 与 JSON 一致、重复构建字节一致、Markdown 覆盖；3 个反向对照分别注入重复编码、41 字定义、缺失属性，证明校验器会变红。
 - 检查记录使用固定字段：`AC`、`状态项`、`期望值`、`实测值`、`结果`、`证据文件`，可直接被脚本解析。
-- 生成类脚本幂等：对同一 JSON 重复执行 `build_xlsx.py`、`build_docs.py`，产物内容一致。
+- 生成类脚本幂等：对同一 JSON 重复执行 `build_xlsx.py`、`build_docs.py`，产物字节一致（xlsx 的 zip 时间戳与文档属性已固定，由 `test_xlsx_build_is_deterministic` 守护）。

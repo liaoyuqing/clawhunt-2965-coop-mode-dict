@@ -5,6 +5,9 @@
 from __future__ import annotations
 
 import json
+import re
+import zipfile
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -34,6 +37,8 @@ THIN = Side(style="thin", color="C9D3DD")
 BORDER = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
 WRAP = Alignment(vertical="top", wrap_text=True)
 CENTER = Alignment(horizontal="center", vertical="center")
+FIXED_TIME = datetime(2026, 12, 4, 0, 0, 0)
+FIXED_ZIP_TIME = (1980, 1, 1, 0, 0, 0)
 
 
 def style_header(sheet, headers: List[str]) -> None:
@@ -102,7 +107,34 @@ def build_workbook(dictionary: Dict[str, Any]) -> Workbook:
     info.column_dimensions["A"].width = 20
     info.column_dimensions["B"].width = 60
 
+    workbook.properties.creator = "dictionary-builder"
+    workbook.properties.lastModifiedBy = "dictionary-builder"
+    workbook.properties.title = "合作方式标签字典"
+    workbook.properties.created = FIXED_TIME
+    workbook.properties.modified = FIXED_TIME
+
     return workbook
+
+
+def normalize_zip_timestamps(path: Path) -> None:
+    """把 xlsx 内各 zip 条目的时间戳固定，保证同一输入重复构建字节一致。"""
+    tmp = path.with_name(path.name + ".tmp")
+    with zipfile.ZipFile(path, "r") as src, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as dst:
+        for item in src.infolist():
+            data = src.read(item.filename)
+            if item.filename == "docProps/core.xml":
+                text = data.decode("utf-8")
+                text = re.sub(
+                    r"(<dcterms:modified[^>]*>)[^<]*(</dcterms:modified>)",
+                    r"\g<1>2026-12-04T00:00:00Z\g<2>",
+                    text,
+                )
+                data = text.encode("utf-8")
+            info = zipfile.ZipInfo(item.filename, date_time=FIXED_ZIP_TIME)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = item.external_attr
+            dst.writestr(info, data)
+    tmp.replace(path)
 
 
 def main() -> int:
@@ -110,6 +142,7 @@ def main() -> int:
     workbook = build_workbook(dictionary)
     TARGET.parent.mkdir(parents=True, exist_ok=True)
     workbook.save(TARGET)
+    normalize_zip_timestamps(TARGET)
     size = TARGET.stat().st_size
     parts = [
         "已生成 " + TARGET.relative_to(ROOT).as_posix(),

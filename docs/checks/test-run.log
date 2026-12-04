@@ -1,21 +1,22 @@
 ﻿$ python -m pytest -v --no-header
 ============================= test session starts =============================
-collecting ... collected 14 items
+collecting ... collected 15 items
 
-tests/test_dictionary.py::test_json_is_utf8_without_bom PASSED           [  7%]
-tests/test_dictionary.py::test_item_count_at_least_twelve PASSED         [ 14%]
-tests/test_dictionary.py::test_each_item_has_exactly_six_attributes PASSED [ 21%]
-tests/test_dictionary.py::test_definition_length_within_limit PASSED     [ 28%]
-tests/test_dictionary.py::test_codes_are_unique_and_well_formed PASSED   [ 35%]
-tests/test_dictionary.py::test_mandated_cooperation_modes_present PASSED [ 42%]
-tests/test_dictionary.py::test_pricing_mode_never_mentions_amounts PASSED [ 50%]
-tests/test_dictionary.py::test_schema_validation_reports_no_errors PASSED [ 57%]
-tests/test_dictionary.py::test_validate_returns_all_pass PASSED          [ 64%]
-tests/test_dictionary.py::test_duplicate_code_is_rejected PASSED         [ 71%]
-tests/test_dictionary.py::test_overlong_definition_is_rejected PASSED    [ 78%]
-tests/test_dictionary.py::test_missing_attribute_is_rejected PASSED      [ 85%]
-tests/test_dictionary.py::test_xlsx_matches_json PASSED                  [ 92%]
+tests/test_dictionary.py::test_json_is_utf8_without_bom PASSED           [  6%]
+tests/test_dictionary.py::test_item_count_at_least_twelve PASSED         [ 13%]
+tests/test_dictionary.py::test_each_item_has_exactly_six_attributes PASSED [ 20%]
+tests/test_dictionary.py::test_definition_length_within_limit PASSED     [ 26%]
+tests/test_dictionary.py::test_codes_are_unique_and_well_formed PASSED   [ 33%]
+tests/test_dictionary.py::test_mandated_cooperation_modes_present PASSED [ 40%]
+tests/test_dictionary.py::test_pricing_mode_never_mentions_amounts PASSED [ 46%]
+tests/test_dictionary.py::test_schema_validation_reports_no_errors PASSED [ 53%]
+tests/test_dictionary.py::test_validate_returns_all_pass PASSED          [ 60%]
+tests/test_dictionary.py::test_duplicate_code_is_rejected PASSED         [ 66%]
+tests/test_dictionary.py::test_overlong_definition_is_rejected PASSED    [ 73%]
+tests/test_dictionary.py::test_missing_attribute_is_rejected PASSED      [ 80%]
+tests/test_dictionary.py::test_xlsx_matches_json PASSED                  [ 86%]
+tests/test_dictionary.py::test_xlsx_build_is_deterministic PASSED        [ 93%]
 tests/test_dictionary.py::test_markdown_lists_every_item PASSED          [100%]
 
-============================= 14 passed in 2.51s ==============================
+============================= 15 passed in 4.84s ==============================
 EXIT=0

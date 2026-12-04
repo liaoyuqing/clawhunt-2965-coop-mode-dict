@@ -19,6 +19,7 @@ MARKDOWN = ROOT / "docs" / "cooperation-mode-dictionary.md"
 SCHEMA = ROOT / "data" / "schema" / "cooperation_mode_dictionary.schema.json"
 
 sys.path.insert(0, str(ROOT / "scripts"))
+import build_xlsx  # noqa: E402
 import validate_dictionary as vd  # noqa: E402
 
 
@@ -124,6 +125,16 @@ def test_xlsx_matches_json(dictionary: dict) -> None:
             "；".join(item["applicable_demand_types"]),
         )
         assert row == expected
+
+
+def test_xlsx_build_is_deterministic(dictionary: dict, tmp_path) -> None:
+    first = tmp_path / "first.xlsx"
+    second = tmp_path / "second.xlsx"
+    for target in (first, second):
+        workbook = build_xlsx.build_workbook(dictionary)
+        workbook.save(target)
+        build_xlsx.normalize_zip_timestamps(target)
+    assert first.read_bytes() == second.read_bytes()
 
 
 def test_markdown_lists_every_item(dictionary: dict) -> None:
