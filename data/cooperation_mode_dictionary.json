@@ -21,7 +21,7 @@
     {
       "code": "PROCUREMENT",
       "name": "采购",
-      "definition": "需方按约定条件向供方购买货物或服务，以订单或框架协议履行的单向交易。",
+      "definition": "需方按约定条件向供方购买货物或服务，以订单或框架协议履行。",
       "typical_cycle": "单次 2 至 6 周；框架协议按季度或年度滚动续签",
       "pricing_mode": "按单价乘数量结算；框架协议按年度总量或阶段批量计价",
       "applicable_demand_types": [
@@ -57,7 +57,7 @@
     {
       "code": "DISTRIBUTION_AGENCY",
       "name": "代理分销",
-      "definition": "授权方授予渠道方在指定区域或行业销售产品的权利，渠道方赚取差价或佣金。",
+      "definition": "授权方授予渠道方在指定区域或行业销售产品的权利，按差价或佣金获利。",
       "typical_cycle": "1 年起，按年度授权续约",
       "pricing_mode": "供货价与终端价差，或按销售额比例返佣",
       "applicable_demand_types": [
@@ -93,7 +93,7 @@
     {
       "code": "EQUITY_JV",
       "name": "股权合作",
-      "definition": "双方以现金、资产或技术出资设立或增资主体，按持股比例共享收益与决策。",
+      "definition": "双方以现金、资产或技术出资设立或增资主体，按持股比例共享收益。",
       "typical_cycle": "3 至 9 个月设立或增资，主体长期存续",
       "pricing_mode": "按出资额与评估值确定持股比例",
       "applicable_demand_types": [
@@ -117,7 +117,7 @@
     {
       "code": "TECH_LICENSE",
       "name": "技术授权",
-      "definition": "许可方将专利、软件或工艺的使用权授予被许可方，按范围与期限收取许可费。",
+      "definition": "许可方授予被许可方专利、软件或工艺使用权，按范围与期限收取许可费。",
       "typical_cycle": "1 至 5 年，按年授权或一次性授权",
       "pricing_mode": "一次性许可费，或按销售额比例提成",
       "applicable_demand_types": [

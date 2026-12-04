@@ -18,5 +18,5 @@ tests/test_dictionary.py::test_xlsx_matches_json PASSED                  [ 86%]
 tests/test_dictionary.py::test_xlsx_build_is_deterministic PASSED        [ 93%]
 tests/test_dictionary.py::test_markdown_lists_every_item PASSED          [100%]
 
-============================= 15 passed in 4.84s ==============================
+============================= 15 passed in 2.97s ==============================
 EXIT=0

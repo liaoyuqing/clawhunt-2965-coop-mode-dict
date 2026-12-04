@@ -7,7 +7,7 @@ AC=3 | 状态项=JSON 可解析 | 期望值=json.loads 成功且顶层为对象 
 AC=1 | 状态项=条目数 | 期望值=>=12 | 实测值=16 | 结果=PASS | 证据文件=data/cooperation_mode_dictionary.json
 AC=1 | 状态项=每项 6 个属性完整 | 期望值=16/16 项含且仅含 6 个属性且均非空 | 实测值=16/16 | 结果=PASS | 证据文件=data/cooperation_mode_dictionary.json
 AC=1 | 状态项=必备 12 类合作方式覆盖 | 期望值=覆盖 12 类 | 实测值=12/12 | 结果=PASS | 证据文件=data/cooperation_mode_dictionary.json
-AC=2 | 状态项=定义字数上限 | 期望值=<=40 字 | 实测值=最长 35 字 | 结果=PASS | 证据文件=data/cooperation_mode_dictionary.json
+AC=2 | 状态项=定义字数上限 | 期望值=<=40 字 | 实测值=最长 33 字 | 结果=PASS | 证据文件=data/cooperation_mode_dictionary.json
 AC=2 | 状态项=逐项定义合规 | 期望值=16/16 项不超过 40 字 | 实测值=16/16 | 结果=PASS | 证据文件=data/cooperation_mode_dictionary.json
 AC=3 | 状态项=编码唯一 | 期望值=16 个编码互不重复 | 实测值=16 个唯一编码 | 结果=PASS | 证据文件=data/cooperation_mode_dictionary.json
 AC=3 | 状态项=编码格式 | 期望值=大写字母开头，3 至 32 位，仅含大写字母、数字与下划线 | 实测值=16/16 合规 | 结果=PASS | 证据文件=data/cooperation_mode_dictionary.json

@@ -1,7 +1,15 @@
 ﻿$ python scripts/build_xlsx.py
-已生成 data/cooperation_mode_dictionary.xlsx，16 条 × 6 列，3 个工作表：合作方式字典、字段说明、元信息，11123 字节
+已生成 data/cooperation_mode_dictionary.xlsx，16 条 × 6 列，3 个工作表：合作方式字典、字段说明、元信息，11101 字节
 EXIT=0
+$ sha256sum data/cooperation_mode_dictionary.xlsx
+1d01811e1cfa6a12c5b92567a933ab3d2430075974dd5a5d33f438ce5672ea9e  data/cooperation_mode_dictionary.xlsx
+$ python scripts/build_xlsx.py
+已生成 data/cooperation_mode_dictionary.xlsx，16 条 × 6 列，3 个工作表：合作方式字典、字段说明、元信息，11101 字节
+EXIT=0
+$ sha256sum data/cooperation_mode_dictionary.xlsx
+1d01811e1cfa6a12c5b92567a933ab3d2430075974dd5a5d33f438ce5672ea9e  data/cooperation_mode_dictionary.xlsx
+两次构建 sha256 相同: True
 
 $ python scripts/build_docs.py
-已生成 docs/cooperation-mode-dictionary.md，16 条，2984 字符
+已生成 docs/cooperation-mode-dictionary.md，16 条，2972 字符
 EXIT=0

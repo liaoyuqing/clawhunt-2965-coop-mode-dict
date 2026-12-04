@@ -83,7 +83,7 @@ python -m pytest -q
 | AC | 要求 | 实现 | 证据 |
 | --- | --- | --- | --- |
 | AC1 | 不少于 12 项，每项 6 个属性完整 | 16 项；每项恰含 6 个属性且均非空；采购等 12 类必备合作方式全部覆盖 | `data/cooperation_mode_dictionary.json`、`docs/checks/ac-states.log` 中 AC=1 的三行 |
-| AC2 | 定义不超过 40 字 | 16 条定义逐条计数，最长 35 字 | `docs/checks/ac-states.log` 中 AC=2 的两行 |
+| AC2 | 定义不超过 40 字 | 16 条定义逐条按 `len(definition)` 计数（含句末标点），最长 33 字，分布区间 22 至 33 字 | `docs/checks/ac-states.log` 中 AC=2 的两行 |
 | AC3 | JSON 可解析且编码唯一 | 文件为 UTF-8 无 BOM，`json.loads` 解析通过；16 个编码互不重复且符合格式约束；Schema 校验 0 处结构错误 | `docs/checks/ac-states.log` 中 AC=3 的各行、`docs/checks/validate-run.log` |
 
 ## 与平台对接点
