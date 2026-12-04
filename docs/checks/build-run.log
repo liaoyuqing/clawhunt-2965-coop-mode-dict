@@ -1,0 +1,7 @@
+﻿$ python scripts/build_xlsx.py
+已生成 data/cooperation_mode_dictionary.xlsx，16 条 × 6 列，3 个工作表：合作方式字典、字段说明、元信息，11049 字节
+EXIT=0
+
+$ python scripts/build_docs.py
+已生成 docs/cooperation-mode-dictionary.md，16 条，2984 字符
+EXIT=0
